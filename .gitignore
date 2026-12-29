@@ -39,6 +39,7 @@
 !/tools/donor.py
 !/tools/generate.py
 !/tools/geometry_fonts.py
+!/tools/hacl_native.py
 !/tools/image_native.py
 !/tools/native.py
 !/tools/product_sources.py
