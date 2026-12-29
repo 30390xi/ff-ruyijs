@@ -3,7 +3,7 @@ import hashlib
 import json
 
 DIRECTORY = "vendor/hacl-curve25519"
-INCLUDES = ("", "/verified/karamel/include", "/verified/karamel/krmllib/dist/minimal")
+INCLUDES = ("", "/verified", "/verified/karamel/include", "/verified/karamel/krmllib/dist/minimal")
 
 
 def inputs(root):
