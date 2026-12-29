@@ -165,7 +165,9 @@ bool AncestorOriginsGetter(JSContext* cx, unsigned argc, JS::Value* vp) {
           JS::RootedObject parentWindow(cx, cur->parentWindow);
           JS::RootedObject prototype(cx);
           State* parent = WindowGlobalOwner(cx, parentWindow, &prototype);
-          if (!parent || parent == cur) break;
+          // WindowGlobalOwner failing has already thrown; the walk cannot report a partial list.
+          if (!parent) return false;
+          if (parent == cur) break;
           OriginValue origin;
           {
             JSAutoRealm parentRealm(cx, parent->page);

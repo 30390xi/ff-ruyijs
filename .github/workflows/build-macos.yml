@@ -199,6 +199,7 @@ jobs:
           wheel-test/bin/python "$GITHUB_WORKSPACE/ci/mouse_event_coordinates_check.py"
           wheel-test/bin/python "$GITHUB_WORKSPACE/ci/engine_gc_image_oom_check.py"
           wheel-test/bin/python "$GITHUB_WORKSPACE/ci/ancestor_origins_check.py"
+          wheel-test/bin/python "$GITHUB_WORKSPACE/ci/clone_attribute_names_check.py"
           wheel-test/bin/python "$GITHUB_WORKSPACE/ci/network_smoke.py"
           wheel-test/bin/python "$GITHUB_WORKSPACE/ci/proxy_smoke.py"
           wheel-test/bin/python "$GITHUB_WORKSPACE/ci/hello_check.py"
