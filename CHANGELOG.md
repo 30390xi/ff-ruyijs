@@ -3,6 +3,19 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.7] - 2026-12-29
+
+### Fixed
+
+- `Location.ancestorOrigins` returns the origins of the ancestor browsing contexts, nearest first (PR #60 by ladydd,
+  #57): a cross-origin iframe reported its own origin instead of its ancestors', nested frames were cut to one
+  entry, and every read built a new `DOMStringList`. The list is now one per document, kept across fragment and
+  history changes, replaced on navigation, and empty once the frame is removed (`ci/ancestor_origins_check.py`).
+- Cloning an element whose attribute name contains a colon (`:value`, `v-bind:title`) raised
+  `NamespaceError: Empty namespace prefix` through `cloneNode`, `importNode`, template contents and Range, and a
+  clone kept only one of two attributes sharing a local name in different namespaces. Attributes in no namespace are
+  now copied by name (PR #61 by ryoii, `ci/clone_attribute_names_check.py`).
+
 ## [0.4.6] - 2026-12-26
 
 ### Fixed
