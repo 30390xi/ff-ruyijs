@@ -57,6 +57,7 @@ __pycache__/
 !/vendor/necko-native/
 # Third-party native sources compiled into js.exe (tools/build.py).
 !/vendor/compression-native/
+!/vendor/hacl-curve25519/
 !/vendor/image-native/
 !/vendor/urlpattern-native/
 /vendor/necko-native/**/*.dll
