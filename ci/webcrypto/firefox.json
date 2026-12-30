@@ -2365,6 +2365,24 @@ true,
 "oaep label": [
 "000000",
 "OperationError"
-]
+],
+"padding 255": "ERR OperationError",
+"padding one": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+"padding two right": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+"padding two wrong": "ERR OperationError",
+"padding zero": "ERR OperationError",
+"padding seventeen": "ERR OperationError",
+"padding all sixteen": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+"padding sixteen, first wrong": "ERR OperationError",
+"padding fifteen, first wrong": "ERR OperationError",
+"ciphertext of 0": "ERR OperationError",
+"ciphertext of 1": "ERR OperationError",
+"ciphertext of 5": "ERR OperationError",
+"ciphertext of 15": "ERR OperationError",
+"ciphertext of 16": "ERR OperationError",
+"ciphertext of 17": "ERR OperationError",
+"ciphertext of 31": "ERR OperationError",
+"ciphertext of 32": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+"unwrap ciphertext of 5": "ERR OperationError"
 }
 }

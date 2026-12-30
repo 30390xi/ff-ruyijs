@@ -91,10 +91,25 @@ SecKeyAlgorithm DigestAlgorithm(HashAlgorithm hash) {
 
 bool AesCbc(const Bytes& key, const Bytes& iv, const Bytes& input, bool encrypt, Bytes* out) {
   if (!AesKey(key) || iv.size() != 16) return false;
-  out->assign(input.size() + 16, 0);
   size_t moved = 0;
+  if (!encrypt) {
+    // CommonCrypto does not report a wrong padding: decrypt without it and check it here.
+    Bytes text(input.size(), 0);
+    if (input.empty() || input.size() % 16 ||
+        CCCrypt(kCCDecrypt, kCCAlgorithmAES, 0, key.data(), key.size(), iv.data(), input.data(), input.size(),
+                text.data(), text.size(), &moved) != kCCSuccess || moved != text.size()) return false;
+    const size_t padding = text.back();
+    if (!padding || padding > 16) return false;
+    uint8_t difference = 0;
+    for (size_t i = 1; i <= padding; ++i) difference |= uint8_t(text[text.size() - i] ^ padding);
+    if (difference) return false;
+    text.resize(text.size() - padding);
+    *out = std::move(text);
+    return true;
+  }
+  out->assign(input.size() + 16, 0);
   const uint8_t empty = 0;
-  CCCryptorStatus status = CCCrypt(encrypt ? kCCEncrypt : kCCDecrypt, kCCAlgorithmAES, kCCOptionPKCS7Padding,
+  CCCryptorStatus status = CCCrypt(kCCEncrypt, kCCAlgorithmAES, kCCOptionPKCS7Padding,
       key.data(), key.size(), iv.data(), input.empty() ? &empty : input.data(), input.size(),
       out->data(), out->size(), &moved);
   if (status != kCCSuccess) return false;

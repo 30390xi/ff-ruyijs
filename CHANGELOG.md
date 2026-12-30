@@ -22,6 +22,8 @@ All notable changes to this project are documented here. The format follows
   `location` set on it by another page named that previous page too, instead of the page that set it, and
   `location.reload()` did not repeat the referrer of the first load.
 - AES-GCM with an IV that is not 96 bits long failed on Windows and macOS, and RSA-OAEP ignored `label`.
+- AES-CBC decryption of an empty ciphertext, and on macOS of one with a partial last block or a wrong padding, reports an
+  OperationError.
 - Importing AES, HMAC and EC keys reports the errors Firefox does, and checks `use`, `key_ops`, `alg` and `ext` of a
   JsonWebKey.
 

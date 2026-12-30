@@ -114,7 +114,8 @@ bool AesTransform(JSContext* cx, JS::HandleObject subtle, JS::HandleValue algori
   if (!valid) return SubtleError(cx, subtle, invalid);
   bool ok = false;
   if (name == "AES-CBC") {
-    ok = iv.size() == 16 && AesCbc(raw, iv, data, encrypt, out);
+    // CommonCrypto and CNG decrypt a partial or a missing last block without a word.
+    ok = iv.size() == 16 && (encrypt || (!data.empty() && data.size() % 16 == 0)) && AesCbc(raw, iv, data, encrypt, out);
   } else if (name == "AES-CTR") {
     uint32_t bits = 0;
     if (!UnsignedMember(cx, params, "length", &bits, &valid)) return false;
