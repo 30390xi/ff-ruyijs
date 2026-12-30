@@ -30,6 +30,8 @@ bool FollowHyperlink(State& s, NodeKey key) {
   JS::RootedString text(cx, JS_NewStringCopyN(cx, href.data(), href.size()));
   if (!text) return false;
   JS::RootedValue url(cx, JS::StringValue(text));
+  // The link's own document navigates, whoever called click().
+  JS::AutoHideScriptedCaller hide(cx);
   return JS_SetProperty(cx, location, "href", url);
 }
 }  // namespace
