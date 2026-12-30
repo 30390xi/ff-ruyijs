@@ -200,6 +200,7 @@ jobs:
           wheel-test/bin/python "$GITHUB_WORKSPACE/ci/engine_gc_image_oom_check.py"
           wheel-test/bin/python "$GITHUB_WORKSPACE/ci/ancestor_origins_check.py"
           wheel-test/bin/python "$GITHUB_WORKSPACE/ci/frame_referrer_policy_check.py"
+          wheel-test/bin/python "$GITHUB_WORKSPACE/ci/page_requests_check.py"
           wheel-test/bin/python "$GITHUB_WORKSPACE/ci/clone_attribute_names_check.py"
           wheel-test/bin/python "$GITHUB_WORKSPACE/ci/webcrypto_check.py"
           wheel-test/bin/python "$GITHUB_WORKSPACE/ci/tls_user_agent_check.py"

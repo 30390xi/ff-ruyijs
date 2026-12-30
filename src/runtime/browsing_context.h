@@ -230,7 +230,9 @@ class Frames final {
   // keeps a valid detached realm instead of a dangling one.
   static bool Create(void* parent, JS::HandleObject element, document_model::NodeKey key,
                      JS::MutableHandleObject window, JS::MutableHandleObject document);
-  static void Discard(void* context, document_model::NodeKey key);
+  static bool Discard(void* context, document_model::NodeKey key, bool moved);
+  // document_model::HyperlinkPort of the context whose link it is.
+  static bool Follow(void* context, const std::string& url, const std::string& target, const std::string& policy, bool here);
   // Runtime frame-navigation port (document_model::FrameNavigate): the first
   // load of a newly linked frame (`initial`) or a committed change to its
   // `src`/`srcdoc` navigates the context that element already has. This is the
@@ -243,6 +245,12 @@ class Frames final {
   // reload repeats the request that made the current document.
   bool StartNavigation(BrowsingContext& target, BrowsingContext* starter, bool reload, FrameNavigation* out);
  private:
+  // The context a link's target names from `source`; null for a new tab, which
+  // there is none of here.
+  BrowsingContext* Named(BrowsingContext& source, const std::string& target);
+  // Set while Follow navigates: the link's document and its referrer policy.
+  BrowsingContext* linkSource_ = nullptr;
+  std::string linkPolicy_;
   // The live context whose script is running, null outside of script.
   BrowsingContext* Caller(BrowsingContext& target);
   // Product bound on child contexts per Context. This engine has no
