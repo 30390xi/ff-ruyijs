@@ -3,7 +3,7 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.4.9] - 2026-12-30
 
 ### Added
 
@@ -26,6 +26,15 @@ All notable changes to this project are documented here. The format follows
   OperationError.
 - Importing AES, HMAC and EC keys reports the errors Firefox does, and checks `use`, `key_ops`, `alg` and `ext` of a
   JsonWebKey.
+- A link clicked by page script (`a.click()`, or a click event the script dispatches) is followed, in the frame its
+  `target` names. A click inside a submit button submits. `javascript:` links run instead of raising an error, and links
+  resolve against `<base>` (`ci/page_requests_check.py`).
+- Images made by `innerHTML`, `outerHTML`, `insertAdjacentHTML` and `createContextualFragment` never loaded.
+- Request headers of Firefox 160: the `priority` of `fetch()` and `fetchpriority` of images and scripts decide the
+  `Priority` header; images accept `image/jxl` and honour `referrerpolicy`; the scripts of a Worker name their
+  destination in `Sec-Fetch-Dest`.
+- An iframe moved in the tree loads again. `append()` and its relatives report the removal of a node they move to a
+  MutationObserver.
 
 ## [0.4.8] - 2026-12-30
 
