@@ -216,7 +216,9 @@ class PageLoad final {
   // or there is no asynchronous transport); PreloadPending is true while it is
   // still waiting for its response. With |frame|, the request runs on that
   // frame's own asynchronous source (its Referer, cookies, Resource Timing).
-  bool StartPreload(const std::string& url, resource_network::Realm* frame = nullptr);
+  bool StartPreload(const std::string& url, resource_network::Realm* frame = nullptr, const std::string& priority = "");
+  // A script element's fetchpriority: "high", "low" or empty.
+  static bool ScriptPriority(JSContext* cx, document_model::Realm& document, JS::HandleObject script, std::string* priority);
   bool WaitForStyleSheets(BrowsingContext* context);
   bool PreloadPending(const std::string& key) const;
   static void FinishPreload(void* slot, resource_network::AsyncHttpResult&& result) noexcept;
